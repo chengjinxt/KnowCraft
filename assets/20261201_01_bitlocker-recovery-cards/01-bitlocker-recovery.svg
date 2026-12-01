@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" role="img" aria-labelledby="title desc">
+  <title id="title">换主板后，别急着关 BitLocker</title>
+  <desc id="desc">BitLocker 恢复密钥 ID 用于匹配 48 位恢复密码。正常解锁后继续使用加密，不要为了消除提示关闭设备加密，以免启动整卷解密并造成高磁盘 I/O。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1 L10 6 L1 11" fill="none" stroke="#087F75" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#18333A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="1440" fill="#F7F5EE"/>
+
+  <rect x="72" y="64" width="340" height="54" rx="27" fill="#E3F1EC"/>
+  <circle cx="103" cy="91" r="9" fill="#087F75"/>
+  <text x="126" y="100" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="25" font-weight="700" fill="#087F75">设备维护 · BitLocker</text>
+
+  <text x="72" y="222" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="68" font-weight="800" fill="#142632">换主板后，</text>
+  <text x="72" y="310" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="68" font-weight="800" fill="#142632">别急着关 <tspan fill="#087F75">BitLocker</tspan></text>
+  <text x="76" y="370" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="29" font-weight="500" fill="#52656B">恢复密码用于解锁；关闭设备加密会启动整卷解密</text>
+
+  <rect x="64" y="422" width="952" height="392" rx="34" fill="#FFFFFF" stroke="#E5E8E3" stroke-width="2" filter="url(#shadow)"/>
+  <text x="100" y="482" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="31" font-weight="800" fill="#142632">恢复界面：先分清两个东西</text>
+  <text x="100" y="525" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="23" font-weight="500" fill="#64767A">硬件或固件变化后，可能需要恢复验证</text>
+
+  <rect x="96" y="566" width="394" height="184" rx="24" fill="#F0F7F4"/>
+  <circle cx="136" cy="609" r="22" fill="#087F75"/>
+  <text x="136" y="617" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="174" y="617" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="29" font-weight="800" fill="#142632">恢复密钥 ID</text>
+  <text x="122" y="668" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="600" fill="#087F75">ID（Identifier，标识符）</text>
+  <text x="122" y="708" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="23" font-weight="500" fill="#52656B">只用于找到对应密码，不是密码本身</text>
+
+  <path d="M503 657 H557" fill="none" stroke="#087F75" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="576" y="566" width="408" height="184" rx="24" fill="#EDF3F8"/>
+  <circle cx="616" cy="609" r="22" fill="#345F7D"/>
+  <text x="616" y="617" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="654" y="617" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="29" font-weight="800" fill="#142632">48 位恢复密码</text>
+  <text x="602" y="668" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="600" fill="#345F7D">Recovery Password（恢复密码）</text>
+  <text x="602" y="708" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="23" font-weight="500" fill="#52656B">输入它来解锁加密卷</text>
+
+  <rect x="64" y="854" width="952" height="414" rx="34" fill="#FFF0D9" stroke="#F0D4A8" stroke-width="2"/>
+  <rect x="100" y="890" width="172" height="42" rx="21" fill="#E6A03E"/>
+  <text x="186" y="919" text-anchor="middle" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">记住这一点</text>
+  <text x="100" y="1005" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="43" font-weight="800" fill="#142632">能正常解锁，</text>
+  <text x="100" y="1063" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="43" font-weight="800" fill="#A3472B">就别关闭“设备加密”</text>
+  <line x1="100" y1="1092" x2="980" y2="1092" stroke="#E7C99C" stroke-width="2"/>
+  <text x="100" y="1144" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="27" font-weight="700" fill="#142632">关闭会启动整卷解密，持续读写可能让磁盘长期繁忙</text>
+  <text x="100" y="1190" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="500" fill="#52656B">任务管理器中也可能看到 System（系统进程）占用很高</text>
+
+  <rect x="64" y="1302" width="952" height="82" rx="24" fill="#142632"/>
+  <path d="M104 1344 l14 14 29-32" fill="none" stroke="#78C5AE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="170" y="1353" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">维护前备份恢复密码；不要公开或转发</text>
+</svg>
