@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" role="img" aria-labelledby="title desc">
+  <title id="title">暂停不等于撤销解密</title>
+  <desc id="desc">manage-bde -pause 暂停卷转换，manage-bde -resume 继续。暂停不会重新加密已解密数据；恢复完整保护需要重新启用 BitLocker。</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#18333A" flood-opacity="0.08"/></filter>
+  </defs>
+  <rect width="1080" height="1440" fill="#F7F5EE"/>
+  <rect x="72" y="64" width="384" height="54" rx="27" fill="#E3F1EC"/>
+  <circle cx="103" cy="91" r="9" fill="#087F75"/>
+  <text x="126" y="100" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="25" font-weight="700" fill="#087F75">误触后的操作边界</text>
+  <text x="72" y="218" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="65" font-weight="800" fill="#142632">暂停不等于</text>
+  <text x="72" y="302" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="65" font-weight="800" fill="#087F75">撤销解密</text>
+  <text x="76" y="360" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="27" font-weight="500" fill="#52656B">先确定目标：暂时停 I/O，还是让解密完成</text>
+
+  <rect x="64" y="412" width="952" height="294" rx="30" fill="#FFFFFF" stroke="#E5E8E3" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="100" y="446" width="292" height="42" rx="21" fill="#E3F1EC"/>
+  <text x="246" y="475" text-anchor="middle" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="800" fill="#087F75">误触 · 想先降低 I/O</text>
+  <text x="100" y="540" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="27" font-weight="700" fill="#142632">对每个正在解密的卷分别暂停</text>
+  <rect x="100" y="568" width="880" height="76" rx="18" fill="#142632"/>
+  <text x="128" y="618" font-family="Consolas, monospace" font-size="29" font-weight="700" fill="#8ED1BA">manage-bde -pause C:</text>
+  <text x="100" y="678" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="500" fill="#64767A">D:、E: 若也在解密，也要分别执行对应命令。</text>
+
+  <rect x="64" y="738" width="952" height="294" rx="30" fill="#EDF7F3" stroke="#D8E9E2" stroke-width="2"/>
+  <rect x="100" y="772" width="292" height="42" rx="21" fill="#087F75"/>
+  <text x="246" y="801" text-anchor="middle" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">确认要完成解密</text>
+  <text x="100" y="866" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="27" font-weight="700" fill="#142632">继续转换，并用 -status 观察至完成</text>
+  <rect x="100" y="894" width="880" height="76" rx="18" fill="#142632"/>
+  <text x="128" y="944" font-family="Consolas, monospace" font-size="29" font-weight="700" fill="#8ED1BA">manage-bde -resume C:</text>
+  <text x="100" y="1004" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="20" font-weight="500" fill="#52656B">继续后磁盘读写会再次升高，直到卷完全解密。</text>
+
+  <rect x="64" y="1064" width="952" height="322" rx="32" fill="#FFF0D9" stroke="#F0D4A8" stroke-width="2"/>
+  <text x="100" y="1124" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="31" font-weight="800" fill="#A3472B">暂停只停住进度，不会恢复已解密部分</text>
+  <text x="100" y="1178" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="23" font-weight="500" fill="#52656B">本例暂停后仍显示 Protection Off（保护关闭）。</text>
+  <line x1="100" y1="1208" x2="980" y2="1208" stroke="#E7C99C" stroke-width="2"/>
+  <text x="100" y="1262" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="700" fill="#142632">需要完整保护：重新启用 BitLocker 并等待加密完成。</text>
+  <text x="100" y="1312" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="500" fill="#52656B">重新加密也会产生较高 I/O；先确认恢复密码安全备份。</text>
+</svg>

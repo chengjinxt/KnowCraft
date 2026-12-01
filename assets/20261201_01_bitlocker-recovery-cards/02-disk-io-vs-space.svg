@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" role="img" aria-labelledby="title desc">
+  <title id="title">磁盘 99% 忙，不代表空间满</title>
+  <desc id="desc">区分磁盘剩余容量与实时磁盘输入输出。本次会话的 BitLocker 解密与高磁盘活动同时发生，暂停解密后负载下降。</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#18333A" flood-opacity="0.08"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#087F75" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="1080" height="1440" fill="#F7F5EE"/>
+  <rect x="72" y="64" width="352" height="54" rx="27" fill="#E3F1EC"/>
+  <circle cx="103" cy="91" r="9" fill="#087F75"/>
+  <text x="126" y="100" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="25" font-weight="700" fill="#087F75">诊断 · 实时磁盘活动</text>
+  <text x="72" y="218" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="65" font-weight="800" fill="#142632">磁盘 99% 忙，</text>
+  <text x="72" y="302" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="65" font-weight="800" fill="#087F75">不等于空间满</text>
+  <text x="76" y="360" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="27" font-weight="500" fill="#52656B">剩余容量与实时读写是两种不同指标</text>
+
+  <rect x="64" y="410" width="452" height="286" rx="30" fill="#FFFFFF" stroke="#E5E8E3" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="126" cy="477" r="30" fill="#E7EEF4"/>
+  <path d="M111 478 h30 M115 468 h22 M118 488 h16" stroke="#345F7D" stroke-width="5" stroke-linecap="round"/>
+  <text x="174" y="486" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="31" font-weight="800" fill="#142632">空间容量</text>
+  <text x="100" y="555" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="28" font-weight="700" fill="#345F7D">还剩多少 GB / %</text>
+  <text x="100" y="603" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="500" fill="#52656B">关注可用空间，判断还能存多少</text>
+  <rect x="100" y="638" width="356" height="18" rx="9" fill="#E9EEF0"/>
+  <rect x="100" y="638" width="245" height="18" rx="9" fill="#7995A6"/>
+
+  <rect x="564" y="410" width="452" height="286" rx="30" fill="#EDF7F3" stroke="#D8E9E2" stroke-width="2"/>
+  <circle cx="626" cy="477" r="30" fill="#D5EBE3"/>
+  <path d="M609 490 v-17 M626 490 v-30 M643 490 v-23" stroke="#087F75" stroke-width="7" stroke-linecap="round"/>
+  <text x="674" y="486" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="31" font-weight="800" fill="#142632">实时 I/O</text>
+  <text x="600" y="555" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="27" font-weight="700" fill="#087F75">I/O（Input/Output，输入/输出）</text>
+  <text x="600" y="603" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="500" fill="#52656B">读写速度与磁盘繁忙度</text>
+  <text x="600" y="654" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="600" fill="#52656B">任务管理器“磁盘”列</text>
+
+  <rect x="64" y="744" width="952" height="414" rx="32" fill="#FFFFFF" stroke="#E5E8E3" stroke-width="2" filter="url(#shadow)"/>
+  <text x="100" y="802" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="31" font-weight="800" fill="#142632">本次会话的因果证据</text>
+  <text x="100" y="850" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="600" fill="#087F75">设置页显示“正在解密”</text>
+  <path d="M109 871 v34" stroke="#8BBCAF" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="100" y="938" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="600" fill="#087F75">manage-bde -status 确认 C / D / E 解密中</text>
+  <path d="M109 958 v34" stroke="#8BBCAF" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="100" y="1026" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="24" font-weight="600" fill="#087F75">暂停后：空闲率约 94%，读写低于 1 MB/s</text>
+  <line x1="100" y1="1060" x2="980" y2="1060" stroke="#E5E8E3" stroke-width="2"/>
+  <text x="100" y="1110" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="21" font-weight="500" fill="#64767A">暂停前现场截图：System（系统进程）约 367.9 MB/s，磁盘 99%</text>
+
+  <rect x="64" y="1202" width="952" height="184" rx="30" fill="#142632"/>
+  <text x="100" y="1265" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="31" font-weight="800" fill="#FFFFFF">结论：本例高磁盘 I/O 来自 BitLocker 解密</text>
+  <text x="100" y="1320" font-family="Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif" font-size="23" font-weight="500" fill="#C6D6D7">对照暂停前后，比只看某个进程名更能确认原因。</text>
+</svg>

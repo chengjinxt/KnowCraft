@@ -1,7 +1,9 @@
-# 换主板后，别急着关 BitLocker
+# BitLocker 维护与磁盘 I/O
 
-更换主板或固件后，BitLocker 可能要求恢复验证。屏幕上的恢复密钥 ID（Identifier，标识符）用于找到对应密码；ID 本身不是要输入的密码。真正用于解锁的是 48 位恢复密码（Recovery Password，恢复密码）。
+**恢复：** 换主板或固件可能触发 BitLocker 恢复。恢复密钥 ID（Identifier，标识符）用于匹配 48 位恢复密码（Recovery Password）；ID 不是密码。能解锁就继续用加密，别为消除提示关闭设备加密。
 
-**能正常解锁，就继续使用 BitLocker；不要为了消除提示而在设置中关闭“设备加密”。** 关闭会启动整卷解密，持续读写可能让磁盘长时间繁忙；任务管理器中也可能看到 System（系统进程）占用很高。
+**磁盘 99%：** 任务管理器“磁盘”是实时 I/O（Input/Output，输入/输出），不是剩余容量。本例显示“正在解密”；暂停后空闲率从不足 1% 升至约 94%，读写降到不足 1 MB/s。
 
-维护前确认恢复密码已备份，切勿公开或转发。若误触关闭并开始解密，可暂停对应卷；暂停不会重新加密已经解密的部分。
+**查进度：** `manage-bde -status` 查全部卷，`manage-bde -status C:` 查单卷。解密时 `Percentage Encrypted` 下降至 0；`Fully Decrypted` 表示完成。
+
+**暂停/继续：** 意外启动时用 `manage-bde -pause C:` 暂停；要完成解密用 `manage-bde -resume C:`，逐卷执行。暂停不回滚已解密数据；本例显示 `Protection Off`。恢复完整保护须重新启用 BitLocker，I/O 会再次升高。
