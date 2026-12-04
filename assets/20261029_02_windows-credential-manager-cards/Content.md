@@ -1,4 +1,4 @@
-# Windows 普通凭据
+# Windows 凭据
 
 ## 类型别选错
 
