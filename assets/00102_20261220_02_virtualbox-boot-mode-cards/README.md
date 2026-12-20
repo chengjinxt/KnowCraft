@@ -1,0 +1,79 @@
+# VirtualBox 用过 U 盘后找不到启动设备
+
+**先查这台虚拟机上次正常启动时用的模式。** 本例原来用 BIOS（Basic Input/Output System，基本输入输出系统）启动。为了直接从 U 盘启动，临时勾选了 EFI（Extensible Firmware Interface，可扩展固件接口）。取走 U 盘后，这项设置仍然生效。恢复原模式是本例最值得先试的一步。
+
+[发布文案](Content.md) · [逐张绘图提示词](PROMPTS.md) · [20 秒无声短视频](shorts.mp4)
+
+## 先分清故障发生在哪一步
+
+虚拟机开机后，固件先按当前模式寻找启动入口。找到合用的入口后，Windows 才能接着加载，随后才会显示登录界面。
+
+```text
+No bootable option or device was found.
+```
+
+这句话的意思是“找不到可启动的选项或设备”。本例中，VirtualBox（虚拟机软件）在启动 Windows 之前就报错了。此时还没有验证登录信息。即使刚做过系统维护，也不能凭这条报错判断登录设置是否生效，或磁盘内容是否已经损坏。
+
+## 为什么本例先查模式
+
+案例使用 VirtualBox 7.0.18，虚拟机运行 Windows Server 2012 R2。以下是排查时能确认的线索。
+
+| 观察到的情况 | 可以据此判断什么 |
+| --- | --- |
+| 使用 U 盘前，虚拟机在 BIOS 模式下能到达 Windows 登录界面 | 已知原系统可用的启动方式，恢复设置时有依据 |
+| 用过 U 盘后，虚拟机仍配置为 EFI | 启动方式变了。拔掉 U 盘不会撤销这项设置 |
+| 原系统盘文件仍在，而且挂在虚拟机的硬盘控制器上 | 固件没找到启动入口，仍有可能看得到硬盘 |
+| 系统盘采用 MBR（Master Boot Record，主引导记录）分区方式，并有一个标记为活动的分区 | 符合传统 Windows 启动布局。这项线索无法单独证明引导文件完整 |
+
+**启动顺序**（Boot Order）决定先试哪个设备。**启动模式**（Boot Mode）决定按什么方式寻找入口。若模式不匹配，即使把硬盘移到第一位，固件仍可能找不到能加载的入口。详情见 [Oracle 的主板和存储设置说明](https://docs.oracle.com/en/virtualization/virtualbox/7.0/user/BasicConcepts.html)。
+
+VirtualBox 7.0 的传统 BIOS 不支持直接从 USB（Universal Serial Bus，通用串行总线）设备启动。这解释了本例为什么临时切换固件，也解释了为什么普通的启动顺序列表里没有 U 盘。勾选设备筛选器只负责把 U 盘交给虚拟机。参见 [Oracle 的虚拟存储说明](https://docs.oracle.com/en/virtualization/virtualbox/7.0/user/storage.html)。
+
+### 分区方式能告诉我们什么
+
+- 传统 Windows 在 BIOS 下通常由 MBR 引导代码接手，再通过活动分区继续启动。活动分区（Active Partition）是分区表里带有启动标记的分区。参见 [Microsoft Learn 的 BIOS 分区说明](https://learn.microsoft.com/zh-cn/windows-hardware/manufacture/desktop/configure-biosmbr-based-hard-drive-partitions?view=windows-11)。
+- UEFI（Unified Extensible Firmware Interface，统一可扩展固件接口）模式下的标准 Windows 系统盘通常使用 GPT（GUID Partition Table，GUID 分区表，其中 GUID 是 Globally Unique Identifier，全局唯一标识符）。固件从 EFI 系统分区（EFI System Partition）加载引导程序。VirtualBox 7.0 界面把相应开关称为 `Enable EFI`（启用 EFI）。参见 [Microsoft Learn 的 UEFI 分区说明](https://learn.microsoft.com/zh-cn/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions?view=windows-11)。
+- 这些对应关系用于判断标准 Windows **系统盘**。其他系统、数据盘、可移动启动盘或定制引导方案可能不同。不要仅凭某块盘的分区方式决定切换固件。优先参考[原安装及成功启动时的模式](https://learn.microsoft.com/zh-cn/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode?view=windows-11)。
+
+## 怎样恢复原来的启动方式
+
+以下步骤适用于**确认原来使用 BIOS、近期才为 U 盘开启 EFI** 的虚拟机。原本使用 EFI 的系统请保留勾选。原模式不明时，先查之前的设置记录或已知正常的配置备份。
+
+1. 在虚拟机内正常关机，等管理器显示“已关闭”。暂停或保存状态时，相关设置可能是灰色的。若仍在维护环境内，等写盘操作结束，再正常退出。
+2. 在管理器中选中目标虚拟机，打开 `Settings → System → Motherboard`（设置 → 系统 → 主板）。记录当前选项，以便必要时恢复。
+3. 取消勾选 `Enable EFI`（启用 EFI），点“确定”。改的是虚拟机设置，宿主机的固件无需调整。
+4. 安全移除启动 U 盘，检查虚拟光驱中是否还有启动镜像。确认原硬盘参与启动。若有其他可启动介质抢先加载，可先移除介质或将硬盘提前。
+5. 从原硬盘启动。出现原系统的 Windows 登录界面，说明这次已通过启动阶段。此时再单独判断能否正常登录。
+
+### 同样的提示仍然出现
+
+- **硬盘没有列出或显示不可访问。** 关机后打开 `Settings → Storage`（设置 → 存储），确认控制器下挂的是原系统盘，文件位置可访问。使用过快照时要保留完整的磁盘依赖关系，不要随意换挂基础盘、初始化磁盘或新建空盘覆盖原盘。
+- **硬盘已连接但依旧启动失败。** 核对是否选中了正确的虚拟机、模式是否保存、启动顺序是否包含硬盘。记录新的完整错误。先备份虚拟机配置、虚拟磁盘及关联快照，再决定是否需要进一步检查引导文件。不要直接转换分区、重写引导或重装系统。
+- **已出现 Windows 标志或恢复界面。** 固件已经找到了启动入口。记录当前的 Windows 提示，按新的故障阶段排查。
+
+## 卡片与视频
+
+| 图片 | 核心问题 | 视频区间 |
+| --- | --- | --- |
+| [01 报错](01-boot-error.png) | 失败发生在登录前还是登录后？ | 0–4 秒 |
+| [02 模式](02-boot-mode.png) | 为什么移除 U 盘后依然报错？ | 4–8 秒 |
+| [03 磁盘](03-disk-clues.png) | 哪几条线索支持先查模式？ | 8–12 秒 |
+| [04 设置](04-restore-bios.png) | 哪些机器可以取消勾选？ | 12–16 秒 |
+| [05 验证](05-verify-startup.png) | 看见登录界面或仍然报错，各该怎么做？ | 16–20 秒 |
+
+内置 `image_gen` 生成首图及四张同风格内页。插画均为示意，未嵌入实际设备截图。每张图为 1086 × 1448 像素，宽高比 3:4。
+
+从仓库根目录运行以下两条命令，分别生成短视频和读取媒体参数。
+
+```powershell
+.\card-video-generator\dist\knowcraft-video.exe assets/00102_20261220_02_virtualbox-boot-mode-cards --overwrite
+ffprobe -v error -show_streams -show_format -of json assets/00102_20261220_02_virtualbox-boot-mode-cards/shorts.mp4
+```
+
+第一条命令按文件名自然顺序读取卡片，每张停留 4 秒。`--overwrite` 允许替换本目录的旧视频。第二条命令用 `-v error` 仅显示错误日志，`-show_streams` 和 `-show_format` 分别列出媒体流和容器信息，`-of json` 以 JSON（JavaScript Object Notation，JavaScript 对象表示法）格式输出。
+
+### 核对结果与待确认项
+
+- 逐张核对了英文错误及句点、术语释义、编号、菜单顺序和空复选框。第 4 张明确限定适用条件，第 5 张展示两种可能结果。
+- 视频为 1080 × 1920、9:16、每秒 30 帧，共 600 帧、20 秒。仅有一条 H.264 High 视频流，无音轨。像素格式为 `yuv420p`，色彩空间、传递特性和原色均为 `bt709`，色彩范围为 `tv`（有限范围）。抽查第 2、6、10、14、18 秒，卡片顺序正确，上下使用模糊背景，标题和底栏完整。
+- **待实际开机确认。** 已核实故障时的模式和磁盘布局，尚未在案例虚拟机上验证切回 BIOS 后是否进入登录界面。若仍有故障，需进一步确认磁盘和引导文件是否完好。
